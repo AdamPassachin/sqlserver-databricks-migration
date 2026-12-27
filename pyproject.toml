@@ -1,0 +1,40 @@
+[project]
+name = "sqlserver_databricks_migration_project"
+version = "0.0.1"
+authors = [{ name = "adampassachin@hotmail.com" }]
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "az>=0.1.0.dev1",
+    # Any dependencies for jobs and pipelines in this project can be added here
+    # See also https://docs.databricks.com/dev-tools/bundles/library-dependencies
+    #
+    # LIMITATION: for pipelines, dependencies are cached during development;
+    # add dependencies to the 'environment' section of your pipeline.yml file instead
+    "pyarrow>=24.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+    "databricks-dlt",
+    "databricks-connect>=15.4,<15.5",
+    "ipykernel",
+    "pytest-mock>=3.17.0",
+]
+extraction = [
+    "azure-identity>=1.27.1",
+    "azure-storage-file-datalake>=12.26.1",
+    "dotenv>=0.9.9",
+    "pyodbc>=5.3.0",
+]
+
+[project.scripts]
+main = "sqlserver_databricks_migration_project.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 120

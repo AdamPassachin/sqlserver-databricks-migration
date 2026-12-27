@@ -1,0 +1,37 @@
+# The main pipeline for sqlserver_databricks_migration_project
+
+resources:
+  pipelines:
+    bronze_pipeline:
+      name: bronze_pipeline
+      catalog: ${var.catalog}
+      schema: bronze
+      serverless: true
+      root_path: "../src/pipelines/bronze"
+
+      libraries:
+        - glob:
+            include: ../src/pipelines/bronze/**
+
+    silver_pipeline:
+      name: silver_pipeline
+      catalog: ${var.catalog}
+      schema: silver
+      serverless: true
+      root_path: "../src/pipelines/silver"
+
+      libraries:
+        - glob:
+            include: ../src/pipelines/silver/**
+
+    gold_pipeline:
+      name: gold_pipeline
+      catalog: ${var.catalog}
+      schema: gold
+      serverless: true
+      root_path: "../src/pipelines/gold"
+
+      libraries:
+        - glob:
+            include: ../src/pipelines/gold/**
+
