@@ -26,21 +26,21 @@ targets:
     mode: development
     default: true
     workspace:
-      host: https://adb-7405611524926452.12.azuredatabricks.net
+      host: https://adb-7405612371852850.10.azuredatabricks.net
     variables:
       catalog: ecommerce_dev
 
   qa:
     mode: development
     workspace:
-      host: https://adb-7405611524926452.12.azuredatabricks.net
+      host: https://adb-7405612371852850.10.azuredatabricks.net
     variables:
       catalog: ecommerce_qa
 
   prod:
     mode: production
     workspace:
-      host: https://adb-7405611524926452.12.azuredatabricks.net
+      host: https://adb-7405612371852850.10.azuredatabricks.net
       # We explicitly deploy to /Workspace/Users/adampassachin@hotmail.com to make sure we only have a single copy.
       root_path: /Workspace/Users/adampassachin@hotmail.com/.bundle/${bundle.name}/${bundle.target}
     variables:
