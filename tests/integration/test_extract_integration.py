@@ -1,12 +1,14 @@
+
 from extraction.extract import extract_table
 from extraction.sqlserver_connector import connector
 
+
 def test_extract_integration(local_env):
-    test_table = 'Sales.Customers'
+    test_table = "Sales.Customers"
 
     # Act - Extract actual rows
     batches = extract_table(test_table)
-    actual = sum(len(batch) for batch in batches)
+    actual = sum(len(batch) for schema, batch in batches)
 
     # Arrange - Get expected row count from SQL Server
     conn = None
@@ -16,7 +18,7 @@ def test_extract_integration(local_env):
         conn = connector()
         cursor = conn.cursor()
 
-        cursor.execute('SELECT COUNT(*) FROM Sales.Customers')
+        cursor.execute("SELECT COUNT(*) FROM Sales.Customers")
         expected = cursor.fetchone()[0]
 
         # Assert
