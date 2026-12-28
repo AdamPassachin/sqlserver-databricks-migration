@@ -24,7 +24,8 @@ jobs:
       - name: install Databricks CLI
         uses: databricks/setup-cli@main
 
-      - name: verify authentication
-        run: databricks current-user me
+      - name: validate qa bundle
+        run: databricks bundle validate -t qa
+
 
 
