@@ -27,5 +27,8 @@ jobs:
       - name: validate qa bundle
         run: databricks bundle validate -t qa
 
+      - name: Deploy QA bundle
+        run: databricks bundle deploy -t qa
+
 
 
