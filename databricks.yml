@@ -34,7 +34,7 @@ targets:
     mode: production
     workspace:
       host: https://adb-7405612371852850.10.azuredatabricks.net
-      root_path: /Workspace/Production/.bundle/${bundle.name}/${bundle.target}
+      root_path: /Workspace/deployments/${bundle.target}/.bundle/${bundle.name}
     variables:
       catalog: ecommerce_qa
 
@@ -43,7 +43,7 @@ targets:
     workspace:
       host: https://adb-7405612371852850.10.azuredatabricks.net
       # We explicitly deploy to /Workspace/Users/adampassachin@hotmail.com to make sure we only have a single copy.
-      root_path: /Workspace/Production/.bundle/${bundle.name}/${bundle.target}
+      root_path: /Workspace/deployments/${bundle.target}/.bundle/${bundle.name}
     variables:
       catalog: ecommerce_prod
     permissions:
