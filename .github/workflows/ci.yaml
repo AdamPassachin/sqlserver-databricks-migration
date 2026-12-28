@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v4
+
+      - name: install uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: install python
+        run: uv python install 3.12
+
+      - name: run tests
+        env:
+          PYTHONPATH: src
+        run: uv run --group extraction pytest tests/unit/
