@@ -20,7 +20,10 @@ jobs:
       - name: install python
         run: uv python install 3.12
 
-      - name: run tests
+      - name: install dependencies
+        run: uv sync --locked --no-install-project --group extraction
+
+      - name: run unit tests
         env:
           PYTHONPATH: src
-        run: uv run --locked --no-install-project --group extraction pytest tests/unit/
+        run: uv run --no-sync pytest tests/unit/
