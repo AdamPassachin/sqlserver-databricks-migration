@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: install Databricks CLI
-        uses: databricks/setuo-cli@main
+        uses: databricks/setup-cli@main
 
       - name: verify authentication
         run: databricks current-user me
