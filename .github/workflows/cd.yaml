@@ -30,5 +30,8 @@ jobs:
       - name: Deploy QA bundle
         run: databricks bundle deploy -t qa
 
+      - name: Deploy bronze pipeline
+        run: databricks bundle run bronze_pipeline -t qa
+
 
 
